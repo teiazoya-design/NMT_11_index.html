@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НМТ Історія України — Тема 11: Друга половина XVIII ст.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        nmt: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e3a8a',
+                            900: '#172554',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Плавна поява екранів та елементів */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Стилізація скролбару для панелі навігації */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        /* Стиль для drag-and-drop елементів */
+        .dragging {
+            opacity: 0.5;
+            transform: scale(0.98);
+        }
+        .drag-over {
+            border-color: #2563eb !important;
+            background-color: #eff6ff !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- Верхня шапка (Header) -->
+    <header class="bg-nmt-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="handleHeaderLogoClick()">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-400 to-yellow-400 flex items-center justify-center shadow-inner shrink-0">
+                    <svg class="w-5 h-5 text-nmt-900" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"></path>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <h1 class="font-bold text-sm sm:text-base tracking-tight">Історія України • НМТ</h1>
+                    <p class="text-xs text-blue-200 hidden sm:block">Тема 11: Українські землі в другій половині XVIII ст.</p>
+                </div>
+            </div>
+
+            <!-- Таймер і кнопка завершення (показуються під час тесту) -->
+            <div id="header-controls" class="hidden flex items-center gap-2 sm:gap-4">
+                <div id="timer-badge" class="flex items-center gap-1.5 bg-nmt-800 border border-blue-700 px-3 py-1.5 rounded-lg text-sm font-mono font-semibold">
+                    <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span id="timer-display">25:00</span>
+                </div>
+                <button onclick="openFinishModal()" class="bg-amber-400 hover:bg-amber-500 text-nmt-900 font-bold text-xs sm:text-sm px-3 sm:px-4 py-1.5 rounded-lg transition shadow-sm">
+                    Завершити
+                </button>
+            </div>
+        </div>
+        <!-- Індикатор прогресу -->
+        <div id="progress-container" class="hidden w-full bg-nmt-800 h-1.5">
+            <div id="progress-bar" class="bg-yellow-400 h-1.5 transition-all duration-300" style="width: 0%"></div>
+        </div>
+    </header>
+
+    <!-- Основний контент -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- 1. СТАРТОВИЙ ЕКРАН -->
+        <section id="start-screen" class="fade-in max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                <!-- Верхній банер -->
+                <div class="bg-gradient-to-r from-nmt-900 via-nmt-800 to-blue-800 text-white p-6 sm:p-10">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1 text-xs font-medium text-yellow-300 mb-4">
+                        <span>🇺🇦 Підготовка до НМТ</span>
+                        <span>•</span>
+                        <span>Тема 11</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                        Українські землі в другій половині XVIII століття
+                    </h2>
+                    <p class="text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Інтерактивний тест-тренажер, створений за офіційною структурою завдань НМТ з історії України. 
+                        Перевірте свої знання про добу Кирила Розумовського, ліквідацію автономії та Січі, Коліївщину, поділи Речі Посполитої та культуру XVIII ст.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-8">
+                    <!-- Структура тесту -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-nmt-600 rounded-full"></span>
+                            Структура тесту та система оцінювання (20 завдань • 39 балів)
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <div class="text-xs font-bold uppercase text-nmt-600 mb-1">Тип 1 (№ 1–12)</div>
+                                <div class="font-bold text-slate-800 text-base mb-1">Вибір 1 з 4</div>
+                                <p class="text-xs text-slate-600">12 запитань із вибором однієї правильної відповіді. <strong>0 або 1 бал</strong> за кожне.</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <div class="text-xs font-bold uppercase text-emerald-600 mb-1">Тип 2 (№ 13–15)</div>
+                                <div class="font-bold text-slate-800 text-base mb-1">Відповідність (4 до 5)</div>
+                                <p class="text-xs text-slate-600">3 завдання на «логічні пари». По 1 балу за пару (<strong>до 4 балів</strong> за завдання).</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <div class="text-xs font-bold uppercase text-amber-600 mb-1">Тип 3 (№ 16–18)</div>
+                                <div class="font-bold text-slate-800 text-base mb-1">Послідовність (1–4)</div>
+                                <p class="text-xs text-slate-600">3 завдання на хронологію (зручне перетягування або кнопки). <strong>До 3 балів</strong> за завдання.</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <div class="text-xs font-bold uppercase text-purple-600 mb-1">Тип 4 (№ 19–20)</div>
+                                <div class="font-bold text-slate-800 text-base mb-1">Вибір 3 з 7</div>
+                                <p class="text-xs text-slate-600">2 завдання з множинним вибором. По 1 балу за кожну вірну (<strong>до 3 балів</strong>).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Налаштування режиму -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-slate-100">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-3">Оберіть режим проходження:</label>
+                            <div class="space-y-3">
+                                <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-nmt-600 bg-nmt-50 cursor-pointer transition" id="mode-trainer-label">
+                                    <input type="radio" name="test-mode" value="trainer" checked onchange="updateModeUI()" class="mt-1 w-4 h-4 text-nmt-600 focus:ring-nmt-500">
+                                    <div>
+                                        <div class="font-bold text-slate-900 text-sm">Тренажер (з поясненнями)</div>
+                                        <div class="text-xs text-slate-600 mt-0.5">Можна перевіряти кожне питання одразу та читати історичні пояснення.</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition" id="mode-exam-label">
+                                    <input type="radio" name="test-mode" value="exam" onchange="updateModeUI()" class="mt-1 w-4 h-4 text-nmt-600 focus:ring-nmt-500">
+                                    <div>
+                                        <div class="font-bold text-slate-900 text-sm">Іспит НМТ (результат у кінці)</div>
+                                        <div class="text-xs text-slate-600 mt-0.5">Без підказок під час тесту. Повний розбір та оцінка 100–200 після завершення.</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col justify-between">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-3">Налаштування таймера:</label>
+                                <div class="flex flex-wrap gap-3">
+                                    <label class="flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-nmt-600 bg-nmt-50 cursor-pointer text-sm font-semibold" id="timer-25-label">
+                                        <input type="radio" name="timer-mode" value="25" checked onchange="updateTimerUI()" class="w-4 h-4 text-nmt-600">
+                                        <span>25 хвилин</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white cursor-pointer text-sm font-semibold" id="timer-off-label">
+                                        <input type="radio" name="timer-mode" value="0" onchange="updateTimerUI()" class="w-4 h-4 text-nmt-600">
+                                        <span>Без обмеження часу</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mt-6">
+                                <button onclick="startTest()" class="w-full bg-nmt-600 hover:bg-nmt-700 active:scale-[0.99] text-white font-bold text-base py-4 px-6 rounded-xl shadow-lg shadow-blue-600/20 transition flex items-center justify-center gap-2">
+                                    <span>Почати тест</span>
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ЕКРАН ТЕСТУВАННЯ -->
+        <section id="quiz-screen" class="hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Ліва/основна колонка: Картка запитання -->
+                <div class="lg:col-span-9 space-y-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+                        <!-- Метадані питання -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                            <div class="flex items-center gap-2.5">
+                                <span id="q-number-badge" class="bg-nmt-900 text-white font-bold text-sm px-3 py-1 rounded-lg">
+                                    Питання 1 з 20
+                                </span>
+                                <span id="q-type-badge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-nmt-700 border border-blue-200">
+                                    Вибір 1 з 4
+                                </span>
+                            </div>
+                            <span id="q-points-badge" class="text-xs font-semibold text-slate-500">
+                                Макс. 1 бал
+                            </span>
+                        </div>
+
+                        <!-- Текст запитання -->
+                        <h3 id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">
+                            Завантаження запитання...
+                        </h3>
+
+                        <!-- Контейнер для варіантів відповіді (динамічний) -->
+                        <div id="q-options-container" class="space-y-3"></div>
+
+                        <!-- Блок миттєвого пояснення (для режиму Тренажер) -->
+                        <div id="instant-feedback" class="hidden mt-6 p-4 rounded-xl border text-sm fade-in"></div>
+
+                        <!-- Нижня панель кнопок картки -->
+                        <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                                </svg>
+                                <span>Назад</span>
+                            </button>
+
+                            <div class="flex items-center gap-2 sm:gap-3">
+                                <button id="btn-check" onclick="checkCurrentQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shadow-sm">
+                                    Перевірити
+                                </button>
+                                <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-nmt-600 hover:bg-nmt-700 text-white font-semibold text-sm transition shadow-sm flex items-center gap-1.5">
+                                    <span>Далі</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Права колонка: Панель навігації по питаннях -->
+                <aside class="lg:col-span-3 lg:sticky lg:top-24">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bold text-slate-800 text-sm">Навігація тесту</h4>
+                            <span id="answered-count" class="text-xs font-semibold text-slate-500">0 / 20</span>
+                        </div>
+
+                        <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 mb-4">
+                            <!-- Генерується через JS -->
+                        </div>
+
+                        <div class="space-y-2 text-xs text-slate-600 pt-3 border-t border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded bg-nmt-600 inline-block"></span>
+                                <span>Поточне питання</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded bg-blue-100 border border-blue-400 inline-block"></span>
+                                <span>Відповідь надано</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+                                <span>Без відповіді</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openFinishModal()" class="w-full mt-5 py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-500 text-nmt-900 font-bold text-sm transition shadow-sm">
+                            Завершити тест
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 3. ЕКРАН РЕЗУЛЬТАТІВ -->
+        <section id="result-screen" class="hidden fade-in max-w-5xl mx-auto space-y-6">
+            <!-- Картка загального результату -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-nmt-900 to-blue-800 text-white p-6 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-blue-200 text-xs sm:text-sm font-semibold uppercase tracking-wider mb-1">Результат тестування</p>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold">Тема 11: Друга половина XVIII ст.</h2>
+                        </div>
+                        <button onclick="resetAndRestart()" class="bg-amber-400 hover:bg-amber-500 text-nmt-900 font-bold text-sm px-5 py-3 rounded-xl shadow transition shrink-0">
+                            Пройти ще раз
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-nmt-50 border border-blue-200 rounded-xl p-4 text-center">
+                        <div class="text-xs font-bold uppercase text-nmt-700 mb-1">Шкала НМТ (100–200)</div>
+                        <div id="res-nmt-score" class="text-3xl sm:text-4xl font-extrabold text-nmt-900">100</div>
+                        <div id="res-nmt-note" class="text-xs text-slate-600 mt-1">Орієнтовний бал</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
+                        <div class="text-xs font-bold uppercase text-emerald-700 mb-1">Тестові бали</div>
+                        <div id="res-raw-score" class="text-3xl sm:text-4xl font-extrabold text-emerald-800">0 / 39</div>
+                        <div class="text-xs text-slate-600 mt-1">Набрано балів</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
+                        <div class="text-xs font-bold uppercase text-amber-700 mb-1">Успішність</div>
+                        <div id="res-percent" class="text-3xl sm:text-4xl font-extrabold text-amber-800">0%</div>
+                        <div class="text-xs text-slate-600 mt-1">Точність відповідей</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+                        <div class="text-xs font-bold uppercase text-slate-600 mb-1">Витрачено часу</div>
+                        <div id="res-time" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">00:00</div>
+                        <div class="text-xs text-slate-500 mt-1">Тривалість спроби</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Детальний розбір запитань -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <h3 class="text-xl font-bold text-slate-900">Детальний розбір усіх завдань</h3>
+                    <div class="flex gap-2">
+                        <button onclick="filterReview('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-nmt-900 text-white transition">Усі (20)</button>
+                        <button onclick="filterReview('mistakes')" id="filter-mistakes" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">З помилками</button>
+                    </div>
+                </div>
+
+                <div id="review-container" class="space-y-4">
+                    <!-- Генерується через JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Модальне вікно підтвердження завершення (без alert/confirm) -->
+    <div id="finish-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Завершити тест?</h3>
+            <p id="finish-modal-text" class="text-sm text-slate-600 mb-6">
+                Ви відповіли на 0 з 20 запитань. Після завершення ви зможете переглянути свій бал та детальний розбір.
+            </p>
+            <div class="flex items-center justify-end gap-3">
+                <button onclick="closeFinishModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                    Повернутися
+                </button>
+                <button onclick="finishTest()" class="px-5 py-2 rounded-xl bg-nmt-600 hover:bg-nmt-700 text-white font-semibold text-sm transition shadow-sm">
+                    Завершити та оцінити
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-slate-500">
+            Інтерактивний тренажер НМТ з історії України • Тема 11: Українські землі в другій половині XVIII століття
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * БАЗА ЗАПИТАНЬ (20 завдань за офіційною структурою НМТ)
+         * - 12 запитань: single (вибір 1 з 4) -> 12 * 1 = 12 балів
+         * - 3 запитання: match (відповідність 4 до 5) -> 3 * 4 = 12 балів
+         * - 3 запитання: sequence (послідовність 1–4) -> 3 * 3 = 9 балів
+         * - 2 запитання: multi (вибір 3 з 7) -> 2 * 3 = 6 балів
+         * Разом: 39 тестових балів
+         */
+        const questions = [
+            // --- ТИП 1: ОДНА ПРАВИЛЬНА ВІДПОВІДЬ (1–12) ---
+            {
+                id: 1,
+                type: 'single',
+                points: 1,
+                text: 'У якому році відбулася подія, що дала поштовх до ліквідації решток автономії Гетьманщини — скасування гетьманства та утворення Другої Малоросійської колегії?',
+                options: [
+                    { key: 'А', text: '1750 р.' },
+                    { key: 'Б', text: '1764 р.' },
+                    { key: 'В', text: '1765 р.' },
+                    { key: 'Г', text: '1775 р.' }
+                ],
+                correct: 'Б',
+                explanation: 'У 1764 р. російська імператриця Катерина ІІ змусила Кирила Розумовського зректися булави, ліквідувала гетьманство й утворила Другу Малоросійську колегію на чолі з П. Румянцевим.'
+            },
+            {
+                id: 2,
+                type: 'single',
+                points: 1,
+                text: 'Який історичний діяч був останнім гетьманом Лівобережної України (1750–1764 рр.) і повернув гетьманську столицю до Батурина?',
+                options: [
+                    { key: 'А', text: 'Данило Апостол' },
+                    { key: 'Б', text: 'Петро Калнишевський' },
+                    { key: 'В', text: 'Кирило Розумовський' },
+                    { key: 'Г', text: 'Павло Полуботок' }
+                ],
+                correct: 'В',
+                explanation: 'Кирило Розумовський гетьманував у 1750–1764 рр. Він провів судову та військову реформи, а також переніс гетьманську резиденцію з Глухова до відбудованого Батурина.'
+            },
+            {
+                id: 3,
+                type: 'single',
+                points: 1,
+                text: 'Хто очолив Другу Малоросійську колегію, створену у 1764 р. для остаточного підпорядкування Гетьманщини Російській імперії?',
+                options: [
+                    { key: 'А', text: 'Олексій Розумовський' },
+                    { key: 'Б', text: 'Петро Румянцев' },
+                    { key: 'В', text: 'Григорій Потьомкін' },
+                    { key: 'Г', text: 'Петро Текелій' }
+                ],
+                correct: 'Б',
+                explanation: 'Президентом Другої Малоросійської колегії (1764–1786) було призначено генерал-губернатора Малоросії графа Петра Румянцева.'
+            },
+            {
+                id: 4,
+                type: 'single',
+                points: 1,
+                text: 'Національно-визвольне повстання на Правобережній Україні, яке спалахнуло у 1768 р. під проводом Максима Залізняка та Івана Ґонти, увійшло в історію під назвою:',
+                options: [
+                    { key: 'А', text: 'Хмельниччина' },
+                    { key: 'Б', text: 'Коліївщина' },
+                    { key: 'В', text: 'Рух опришків' },
+                    { key: 'Г', text: 'Барська конфедерація' }
+                ],
+                correct: 'Б',
+                explanation: 'Коліївщина (1768 р.) — найбільше гайдамацьке повстання проти польського гніту. Основними ватажками були запорожець Максим Залізняк та сотник надвірних козаків Іван Ґонта.'
+            },
+            {
+                id: 5,
+                type: 'single',
+                points: 1,
+                text: 'У якому році російські війська під командуванням генерала П. Текелія остаточно зруйнували Нову (Підпільненську) Запорозьку Січ?',
+                options: [
+                    { key: 'А', text: '1768 р.' },
+                    { key: 'Б', text: '1772 р.' },
+                    { key: 'В', text: '1775 р.' },
+                    { key: 'Г', text: '1783 р.' }
+                ],
+                correct: 'В',
+                explanation: 'У червні 1775 р. за наказом Катерини ІІ російські війська зруйнували Нову Січ, а останнього кошового отамана Петра Калнишевського заслали на Соловецькі острови.'
+            },
+            {
+                id: 6,
+                type: 'single',
+                points: 1,
+                text: 'Яка подія відбулася в історії Слобідської України у 1765 році?',
+                options: [
+                    { key: 'А', text: 'ліквідація полкового устрою та перетворення козацьких полків на гусарські' },
+                    { key: 'Б', text: 'заснування Харківського університету' },
+                    { key: 'В', text: 'надання селянам права вільного переходу між маєтками' },
+                    { key: 'Г', text: 'приєднання Слобідської України до Австрійської імперії' }
+                ],
+                correct: 'А',
+                explanation: 'У 1765 р. указ Катерини ІІ скасував полковий устрій Слобідської України, утворив Слобідсько-Українську губернію, а козацькі полки реорганізував у регулярні гусарські.'
+            },
+            {
+                id: 7,
+                type: 'single',
+                points: 1,
+                text: 'Які дві важливі події сталися на українських землях та в Північному Причорномор’ї у 1783 році?',
+                options: [
+                    { key: 'А', text: 'зруйнування Січі та перший поділ Речі Посполитої' },
+                    { key: 'Б', text: 'закріпачення селян Лівобережжя і Слобожанщини та приєднання Криму до Російської імперії' },
+                    { key: 'В', text: 'Коліївщина та утворення Малоросійської губернії' },
+                    { key: 'Г', text: 'ліквідація гетьманства та третій поділ Речі Посполитої' }
+                ],
+                correct: 'Б',
+                explanation: '1783 р. — ключова дата: Катерина ІІ юридично закріпачила селян Лівобережної та Слобідської України, а також видала маніфест про приєднання Кримського ханства до Російської імперії.'
+            },
+            {
+                id: 8,
+                type: 'single',
+                points: 1,
+                text: 'Унаслідок якого поділу Речі Посполитої (1772, 1793 чи 1795 рр.) Східна Галичина опинилася у складі Австрійської імперії (Габсбурзької монархії)?',
+                options: [
+                    { key: 'А', text: 'Першого поділу (1772 р.)' },
+                    { key: 'Б', text: 'Другого поділу (1793 р.)' },
+                    { key: 'В', text: 'Третього поділу (1795 р.)' },
+                    { key: 'Г', text: 'Кучук-Кайнарджійського миру (1774 р.)' }
+                ],
+                correct: 'А',
+                explanation: 'За Першим поділом Речі Посполитої у 1772 р. Галичина відійшла до володінь Габсбургів (Австрійської імперії), а у 1774–1775 рр. до неї було приєднано й Буковину.'
+            },
+            {
+                id: 9,
+                type: 'single',
+                points: 1,
+                text: 'Хто з видатних діячів очолював рух карпатських опришків, що досяг свого найбільшого піднесення у 1738–1745 рр.?',
+                options: [
+                    { key: 'А', text: 'Максим Залізняк' },
+                    { key: 'Б', text: 'Олекса Довбуш' },
+                    { key: 'В', text: 'Іван Ґонта' },
+                    { key: 'Г', text: 'Сава Чалий' }
+                ],
+                correct: 'Б',
+                explanation: 'Олекса Довбуш — найвідоміший ватажок карпатських опришків, який боровся проти соціального й національного гніту шляхти в Галичині, на Закарпатті та Буковині.'
+            },
+            {
+                id: 10,
+                type: 'single',
+                points: 1,
+                text: 'Укажіть видатного українського філософа, педагога і поета XVIII ст., автора збірок «Сад божественних пісень» та «Байки харківські»:',
+                options: [
+                    { key: 'А', text: 'Григорій Сковорода' },
+                    { key: 'Б', text: 'Іван Котляревський' },
+                    { key: 'В', text: 'Феофан Прокопович' },
+                    { key: 'Г', text: 'Самійло Величко' }
+                ],
+                correct: 'А',
+                explanation: 'Григорій Сковорода (1722–1794) — видатний філософ-мандрівник, просвітитель, автор ідеї «сродної праці», збірок «Сад божественних пісень» та «Байки харківські».'
+            },
+            {
+                id: 11,
+                type: 'single',
+                points: 1,
+                text: 'Видатним українським архітектором доби пізнього (козацького) бароко, який спроєктував Покровську церкву на Подолі, собор Різдва Богородиці в Козельці та фонтан «Самсон» у Києві, був:',
+                options: [
+                    { key: 'А', text: 'Іван Григорович-Барський' },
+                    { key: 'Б', text: 'Степан Ковнір' },
+                    { key: 'В', text: 'Дмитро Бортнянський' },
+                    { key: 'Г', text: 'Бартоломео Растреллі' }
+                ],
+                correct: 'А',
+                explanation: 'Іван Григорович-Барський (1713–1785) — київський архітектор, яскравий представник українського бароко. Серед його шедеврів — Покровська церква та павільйон-фонтан «Самсон».'
+            },
+            {
+                id: 12,
+                type: 'single',
+                points: 1,
+                text: 'Тріаду найвидатніших українських композиторів XVIII ст., майстрів хорового концерту, складали:',
+                options: [
+                    { key: 'А', text: 'М. Березовський, Д. Бортнянський, А. Ведель' },
+                    { key: 'Б', text: 'І. Григорович-Барський, С. Ковнір, В. Григорович-Барський' },
+                    { key: 'В', text: 'Г. Сковорода, П. Калнишевський, К. Розумовський' },
+                    { key: 'Г', text: 'П. Гулак-Артемовський, Є. Гребінка, І. Котляревський' }
+                ],
+                correct: 'А',
+                explanation: 'Максим Березовський, Дмитро Бортнянський та Артемій Ведель — вершина української музичної культури XVIII століття, творці класичного хорового концерту.'
+            },
+
+            // --- ТИП 2: ВСТАНОВЛЕННЯ ВІДПОВІДНОСТІ 4 ДО 5 (13–15) ---
+            {
+                id: 13,
+                type: 'match',
+                points: 4,
+                text: 'Установіть відповідність між подією другої половини XVIII ст. та роком, коли вона відбулася:',
+                leftTitle: 'Подія',
+                rightTitle: 'Рік',
+                left: [
+                    { key: '1', text: 'Ліквідація полкового устрою Слобідської України' },
+                    { key: '2', text: 'Вибух Коліївщини на Правобережній Україні' },
+                    { key: '3', text: 'Зруйнування Нової (Підпільненської) Січі' },
+                    { key: '4', text: 'Остаточне закріпачення селян на Лівобережжі та приєднання Криму' }
+                ],
+                right: [
+                    { key: 'А', text: '1764 р.' },
+                    { key: 'Б', text: '1765 р.' },
+                    { key: 'В', text: '1768 р.' },
+                    { key: 'Г', text: '1775 р.' },
+                    { key: 'Д', text: '1783 р.' }
+                ],
+                correct: { '1': 'Б', '2': 'В', '3': 'Г', '4': 'Д' },
+                explanation: '1764 — ліквідація гетьманства (зайва дата); 1765 — ліквідація слобідських полків; 1768 — Коліївщина; 1775 — зруйнування Січі; 1783 — кріпацтво на Лівобережжі та анексія Криму.'
+            },
+            {
+                id: 14,
+                type: 'match',
+                points: 4,
+                text: 'Установіть відповідність між історичним діячем та фактом його біографії:',
+                leftTitle: 'Історичний діяч',
+                rightTitle: 'Факт біографії',
+                left: [
+                    { key: '1', text: 'Петро Калнишевський' },
+                    { key: '2', text: 'Кирило Розумовський' },
+                    { key: '3', text: 'Максим Залізняк' },
+                    { key: '4', text: 'Петро Румянцев' }
+                ],
+                right: [
+                    { key: 'А', text: 'Запорозький козак, один із головних ватажків Коліївщини' },
+                    { key: 'Б', text: 'Президент Другої Малоросійської колегії, провів Генеральний опис Малоросії' },
+                    { key: 'В', text: 'Останній гетьман України, засновник Глухівської співацької школи та реформатор судів' },
+                    { key: 'Г', text: 'Останній кошовий отаман Запорозької Січі, в’язень Соловецького монастиря' },
+                    { key: 'Д', text: 'Ватажок карпатських опришків у Галичині' }
+                ],
+                correct: { '1': 'Г', '2': 'В', '3': 'А', '4': 'Б' },
+                explanation: 'Калнишевський — останній кошовий Січі (1-Г); Розумовський — останній гетьман (2-В); Залізняк — ватажок Коліївщини (3-А); Румянцев — голова Другої Малоросійської колегії (4-Б).'
+            },
+            {
+                id: 15,
+                type: 'match',
+                points: 4,
+                text: 'Установіть відповідність між історичним терміном (або джерелом) та його визначенням:',
+                leftTitle: 'Термін / джерело',
+                rightTitle: 'Визначення',
+                left: [
+                    { key: '1', text: '«Історія Русів»' },
+                    { key: '2', text: 'Гайдамаки' },
+                    { key: '3', text: 'Коліївщина' },
+                    { key: '4', text: 'Друга Малоросійська колегія' }
+                ],
+                right: [
+                    { key: 'А', text: 'Визначна пам’ятка української історико-політичної думки кінця XVIII ст. невідомого автора' },
+                    { key: 'Б', text: 'Назва народно-визвольного руху на Правобережній Україні у XVIII ст.' },
+                    { key: 'В', text: 'Центральний орган російської влади, створений для ліквідації автономії Гетьманщини (1764 р.)' },
+                    { key: 'Г', text: 'Найбільше антипольське повстання гайдамаків у 1768 р.' },
+                    { key: 'Д', text: 'Збірник козацьких законів XVII ст.' }
+                ],
+                correct: { '1': 'А', '2': 'Б', '3': 'Г', '4': 'В' },
+                explanation: '«Історія Русів» (1-А) утверджувала ідею окремішності України; гайдамаки (2-Б) — учасники руху на Правобережжі; Коліївщина (3-Г) — повстання 1768 р.; Друга Малоросійська колегія (4-В) — орган управління замість гетьмана.'
+            },
+
+            // --- ТИП 3: ХРОНОЛОГІЧНА ПОСЛІДОВНІСТЬ (16–18) ---
+            {
+                id: 16,
+                type: 'sequence',
+                points: 3,
+                text: 'Установіть хронологічну послідовність подій доби Кирила Розумовського та ліквідації автономії (від найранішої до найпізнішої):',
+                items: [
+                    { key: 'А', text: 'Ліквідація полкового устрою Слобідської України' },
+                    { key: 'Б', text: 'Обрання Кирила Розумовського гетьманом Лівобережної України' },
+                    { key: 'В', text: 'Початок Коліївщини на Правобережній Україні' },
+                    { key: 'Г', text: 'Скасування гетьманства та створення Другої Малоросійської колегії' }
+                ],
+                correct: ['Б', 'Г', 'А', 'В'],
+                explanation: 'Хронологія: Б (1750 — обрання Розумовського) → Г (1764 — ліквідація гетьманства) → А (1765 — ліквідація слобідських полків) → В (1768 — Коліївщина).'
+            },
+            {
+                id: 17,
+                type: 'sequence',
+                points: 3,
+                text: 'Установіть хронологічну послідовність подій останньої чверті XVIII століття:',
+                items: [
+                    { key: 'А', text: 'Закріпачення селян на Лівобережній і Слобідській Україні' },
+                    { key: 'Б', text: 'Перший поділ Речі Посполитої' },
+                    { key: 'В', text: 'Зруйнування Нової (Підпільненської) Січі' },
+                    { key: 'Г', text: 'Третій поділ Речі Посполитої (ліквідація польської державності)' }
+                ],
+                correct: ['Б', 'В', 'А', 'Г'],
+                explanation: 'Хронологія: Б (1772 — Перший поділ) → В (1775 — зруйнування Січі) → А (1783 — кріпацтво на Лівобережжі) → Г (1795 — Третій поділ).'
+            },
+            {
+                id: 18,
+                type: 'sequence',
+                points: 3,
+                text: 'Установіть хронологічну послідовність подій зовнішньої політики та зміни кордонів на українських землях:',
+                items: [
+                    { key: 'А', text: 'Третій поділ Речі Посполитої (приєднання Західної Волині до Росії)' },
+                    { key: 'Б', text: 'Перший поділ Речі Посполитої (входження Галичини до володінь Габсбургів)' },
+                    { key: 'В', text: 'Приєднання Кримського ханства до Російської імперії' },
+                    { key: 'Г', text: 'Другий поділ Речі Посполитої (входження більшої частини Правобережжя до Росії)' }
+                ],
+                correct: ['Б', 'В', 'Г', 'А'],
+                explanation: 'Хронологія: Б (1772) → В (1783 — анексія Криму) → Г (1793 — Другий поділ) → А (1795 — Третій поділ).'
+            },
+
+            // --- ТИП 4: ВИБІР 3 З 7 (19–20) ---
+            {
+                id: 19,
+                type: 'multi',
+                points: 3,
+                text: 'Укажіть ТРИ заходи політики російського уряду щодо Лівобережної України в другій половині XVIII століття:',
+                options: [
+                    { key: '1', text: 'Скасування гетьманства та створення Другої Малоросійської колегії (1764 р.)' },
+                    { key: '2', text: 'Відновлення Київського та Чернігівського воєводств у складі Речі Посполитої' },
+                    { key: '3', text: 'Юридичне закріпачення селян Лівобережжя та Слобожанщини (1783 р.)' },
+                    { key: '4', text: 'Зруйнування Нової (Підпільненської) Запорозької Січі (1775 р.)' },
+                    { key: '5', text: 'Підписання Гадяцького договору з козацькою старшиною' },
+                    { key: '6', text: 'Надання українській мові статусу єдиної державної в Російській імперії' },
+                    { key: '7', text: 'Запровадження українського парламенту в Батурині' }
+                ],
+                correct: ['1', '3', '4'],
+                explanation: 'У другій половині XVIII ст. Російська імперія ліквідувала автономію: скасувала гетьманство (1), зруйнувала Січ (4) та закріпачила селян (3).'
+            },
+            {
+                id: 20,
+                type: 'multi',
+                points: 3,
+                text: 'Оберіть ТРИ факти, що стосуються життя, діяльності або творчості Кирила Розумовського та Григорія Сковороди:',
+                options: [
+                    { key: '1', text: 'К. Розумовський провів судову реформу, відновивши поділ на земські, ґродські й підкоморські суди' },
+                    { key: '2', text: 'Г. Сковорода розробив філософську ідею «сродної праці» та написав «Байки харківські»' },
+                    { key: '3', text: 'К. Розумовський переніс столицю Гетьманщини з Глухова до відбудованого Батурина' },
+                    { key: '4', text: 'Г. Сковорода очолив повстання гайдамаків у 1768 р. під назвою Коліївщина' },
+                    { key: '5', text: 'К. Розумовський був останнім кошовим отаманом Запорозької Січі' },
+                    { key: '6', text: 'Г. Сковорода спроєктував Андріївську церкву та Маріїнський палац у Києві' },
+                    { key: '7', text: 'К. Розумовський підписав акт про приєднання Галичини до Австрійської імперії' }
+                ],
+                correct: ['1', '2', '3'],
+                explanation: 'Розумовський провів судову реформу (1) і переніс столицю в Батурин (3). Сковорода є автором ідеї «сродної праці» та «Байок харківських» (2).'
+            }
+        ];
+
+        // --- СТАН ЗАСТОСУНКУ ---
+        let state = {
+            mode: 'trainer', // 'trainer' | 'exam'
+            timerMinutes: 25, // 25 | 0
+            currentIdx: 0,
+            answers: {}, // { [qId]: value }
+            checked: {}, // { [qId]: true } (тільки для режиму trainer)
+            timerInterval: null,
+            secondsLeft: 0,
+            elapsedSeconds: 0,
+            isFinished: false
+        };
+
+        // --- ДОПОМІЖНІ ФУНКЦІЇ ---
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function updateModeUI() {
+            const mode = document.querySelector('input[name="test-mode"]:checked').value;
+            const trLabel = document.getElementById('mode-trainer-label');
+            const exLabel = document.getElementById('mode-exam-label');
+            if (mode === 'trainer') {
+                trLabel.className = 'flex items-start gap-3 p-3.5 rounded-xl border-2 border-nmt-600 bg-nmt-50 cursor-pointer transition';
+                exLabel.className = 'flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition';
+            } else {
+                exLabel.className = 'flex items-start gap-3 p-3.5 rounded-xl border-2 border-nmt-600 bg-nmt-50 cursor-pointer transition';
+                trLabel.className = 'flex items-start gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 cursor-pointer transition';
+            }
+        }
+
+        function updateTimerUI() {
+            const val = document.querySelector('input[name="timer-mode"]:checked').value;
+            const l25 = document.getElementById('timer-25-label');
+            const lOff = document.getElementById('timer-off-label');
+            if (val === '25') {
+                l25.className = 'flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-nmt-600 bg-nmt-50 cursor-pointer text-sm font-semibold';
+                lOff.className = 'flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white cursor-pointer text-sm font-semibold';
+            } else {
+                lOff.className = 'flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-nmt-600 bg-nmt-50 cursor-pointer text-sm font-semibold';
+                l25.className = 'flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-slate-200 bg-white cursor-pointer text-sm font-semibold';
+            }
+        }
+
+        function handleHeaderLogoClick() {
+            if (!document.getElementById('quiz-screen').classList.contains('hidden')) {
+                openFinishModal();
+            }
+        }
+
+        // --- СТАРТ ТЕСТУ ---
+        function startTest() {
+            state.mode = document.querySelector('input[name="test-mode"]:checked').value;
+            state.timerMinutes = parseInt(document.querySelector('input[name="timer-mode"]:checked').value, 10);
+            state.currentIdx = 0;
+            state.answers = {};
+            state.checked = {};
+            state.isFinished = false;
+            state.elapsedSeconds = 0;
+
+            // Ініціалізуємо початковий порядок для завдань на послідовність
+            questions.forEach(q => {
+                if (q.type === 'sequence') {
+                    state.answers[q.id] = q.items.map(it => it.key);
+                } else if (q.type === 'match') {
+                    state.answers[q.id] = {};
+                } else if (q.type === 'multi') {
+                    state.answers[q.id] = [];
+                }
+            });
+
+            // Запуск таймера
+            clearInterval(state.timerInterval);
+            const timerBadge = document.getElementById('timer-badge');
+            if (state.timerMinutes > 0) {
+                state.secondsLeft = state.timerMinutes * 60;
+                timerBadge.classList.remove('hidden');
+                document.getElementById('timer-display').textContent = formatTime(state.secondsLeft);
+                state.timerInterval = setInterval(() => {
+                    state.secondsLeft--;
+                    state.elapsedSeconds++;
+                    document.getElementById('timer-display').textContent = formatTime(state.secondsLeft);
+                    if (state.secondsLeft <= 0) {
+                        clearInterval(state.timerInterval);
+                        finishTest();
+                    }
+                }, 1000);
+            } else {
+                timerBadge.classList.add('hidden');
+                state.timerInterval = setInterval(() => {
+                    state.elapsedSeconds++;
+                }, 1000);
+            }
+
+            // Перемикання екранів
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('header-controls').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+
+            renderQuestion();
+            renderNavGrid();
+        }
+
+        // --- ПЕРЕВІРКА ЧИ НАДАНО ВІДПОВІДЬ ---
+        function isAnswered(q) {
+            const ans = state.answers[q.id];
+            if (q.type === 'single') return !!ans;
+            if (q.type === 'match') return ans && Object.keys(ans).length === 4;
+            if (q.type === 'sequence') return Array.isArray(ans) && ans.length === 4; // завжди заповнено
+            if (q.type === 'multi') return Array.isArray(ans) && ans.length === 3;
+            return false;
+        }
+
+        // --- ОНОВЛЕННЯ ПРОГРЕСУ ТА НАВІГАЦІЇ ---
+        function renderNavGrid() {
+            const grid = document.getElementById('nav-grid');
+            grid.innerHTML = '';
+            let answeredCount = 0;
+
+            questions.forEach((q, idx) => {
+                const answered = isAnswered(q);
+                if (answered) answeredCount++;
+
+                const btn = document.createElement('button');
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    state.currentIdx = idx;
+                    renderQuestion();
+                    renderNavGrid();
+                };
+
+                let classes = 'h-9 rounded-lg font-bold text-xs transition border flex items-center justify-center ';
+                if (idx === state.currentIdx) {
+                    classes += 'bg-nmt-600 text-white border-nmt-700 ring-2 ring-blue-300';
+                } else if (answered) {
+                    classes += 'bg-blue-100 text-nmt-900 border-blue-400 hover:bg-blue-200';
+                } else {
+                    classes += 'bg-slate-100 text-slate-600 border-slate-300 hover:bg-slate-200';
+                }
+                btn.className = classes;
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('answered-count').textContent = `${answeredCount} / ${questions.length}`;
+            const pct = Math.round((answeredCount / questions.length) * 100);
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        // --- РЕНДЕР ПОТОЧНОГО ЗАПИТАННЯ ---
+        function renderQuestion() {
+            const q = questions[state.currentIdx];
+            document.getElementById('q-number-badge').textContent = `Питання ${state.currentIdx + 1} з ${questions.length}`;
+            document.getElementById('q-points-badge').textContent = `Макс. ${q.points} ${q.points === 1 ? 'бал' : q.points < 5 ? 'бали' : 'балів'}`;
+            document.getElementById('q-text').textContent = q.text;
+
+            const typeBadge = document.getElementById('q-type-badge');
+            if (q.type === 'single') {
+                typeBadge.textContent = 'Вибір 1 з 4';
+                typeBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-50 text-nmt-700 border border-blue-200';
+            } else if (q.type === 'match') {
+                typeBadge.textContent = 'Відповідність (4 до 5)';
+                typeBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200';
+            } else if (q.type === 'sequence') {
+                typeBadge.textContent = 'Послідовність (1–4)';
+                typeBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200';
+            } else {
+                typeBadge.textContent = 'Вибір 3 з 7';
+                typeBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200';
+            }
+
+            const container = document.getElementById('q-options-container');
+            container.innerHTML = '';
+
+            if (q.type === 'single') renderSingle(q, container);
+            else if (q.type === 'match') renderMatch(q, container);
+            else if (q.type === 'sequence') renderSequence(q, container);
+            else if (q.type === 'multi') renderMulti(q, container);
+
+            // Кнопки навігації
+            document.getElementById('btn-prev').disabled = state.currentIdx === 0;
+            const btnNext = document.getElementById('btn-next');
+            if (state.currentIdx === questions.length - 1) {
+                btnNext.innerHTML = '<span>До завершення</span>';
+                btnNext.onclick = openFinishModal;
+            } else {
+                btnNext.innerHTML = '<span>Далі</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>';
+                btnNext.onclick = nextQuestion;
+            }
+
+            // Кнопка перевірки (тільки в режимі тренажера)
+            const btnCheck = document.getElementById('btn-check');
+            const feedback = document.getElementById('instant-feedback');
+            if (state.mode === 'trainer') {
+                btnCheck.classList.remove('hidden');
+                if (state.checked[q.id]) {
+                    showInstantFeedback(q);
+                } else {
+                    feedback.classList.add('hidden');
+                }
+            } else {
+                btnCheck.classList.add('hidden');
+                feedback.classList.add('hidden');
+            }
+        }
+
+        function renderSingle(q, container) {
+            const currentAns = state.answers[q.id];
+            q.options.forEach(opt => {
+                const isSelected = currentAns === opt.key;
+                const btn = document.createElement('button');
+                btn.onclick = () => {
+                    state.answers[q.id] = opt.key;
+                    state.checked[q.id] = false;
+                    renderQuestion();
+                    renderNavGrid();
+                };
+                btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5 ${
+                    isSelected
+                        ? 'border-nmt-600 bg-nmt-50 shadow-sm'
+                        : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 transition ${
+                        isSelected ? 'bg-nmt-600 text-white' : 'bg-slate-100 text-slate-700'
+                    }">${opt.key}</span>
+                    <span class="text-sm sm:text-base font-medium text-slate-800 pt-1">${opt.text}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function renderMatch(q, container) {
+            const userMap = state.answers[q.id] || {};
+
+            const info = document.createElement('p');
+            info.className = 'text-xs sm:text-sm text-slate-500 mb-3';
+            info.textContent = 'Доберіть для кожного елемента ліворуч (1–4) відповідну літеру праворуч (А–Д) за допомогою випадаючого списку:';
+            container.appendChild(info);
+
+            // Картки з парами 1-4
+            const grid = document.createElement('div');
+            grid.className = 'space-y-3';
+
+            q.left.forEach(leftItem => {
+                const row = document.createElement('div');
+                row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70';
+
+                const leftText = document.createElement('div');
+                leftText.className = 'flex items-start gap-2.5 text-sm font-semibold text-slate-800 flex-1';
+                leftText.innerHTML = `<span class="w-6 h-6 rounded bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${leftItem.key}</span><span>${leftItem.text}</span>`;
+
+                const select = document.createElement('select');
+                select.className = 'sm:w-28 px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm text-slate-800 focus:border-nmt-600 focus:ring-2 focus:ring-blue-200 outline-none';
+                select.innerHTML = `<option value="">— ? —</option>` + q.right.map(r =>
+                    `<option value="${r.key}" ${userMap[leftItem.key] === r.key ? 'selected' : ''}>${r.key}</option>`
+                ).join('');
+                select.onchange = (e) => {
+                    if (e.target.value) userMap[leftItem.key] = e.target.value;
+                    else delete userMap[leftItem.key];
+                    state.answers[q.id] = userMap;
+                    state.checked[q.id] = false;
+                    renderNavGrid();
+                    document.getElementById('instant-feedback').classList.add('hidden');
+                };
+
+                row.appendChild(leftText);
+                row.appendChild(select);
+                grid.appendChild(row);
+            });
+            container.appendChild(grid);
+
+            // Довідка варіантів А-Д
+            const rightBox = document.createElement('div');
+            rightBox.className = 'mt-5 p-4 rounded-xl bg-white border border-slate-200 space-y-2';
+            rightBox.innerHTML = `<div class="text-xs font-bold uppercase text-slate-500 mb-2">${q.rightTitle} (варіанти для вибору):</div>` +
+                q.right.map(r => `
+                    <div class="flex items-start gap-2.5 text-sm text-slate-700">
+                        <span class="font-bold text-emerald-700 w-5 shrink-0">${r.key}</span>
+                        <span>${r.text}</span>
+                    </div>
+                `).join('');
+            container.appendChild(rightBox);
+        }
+
+        function renderSequence(q, container) {
+            const order = state.answers[q.id];
+
+            const hint = document.createElement('p');
+            hint.className = 'text-xs sm:text-sm text-slate-500 mb-3';
+            hint.textContent = 'Розташуйте події у правильній хронологічній послідовності (від 1 — найранішої до 4 — найпізнішої). Ви можете перетягувати картки або натискати стрілки ↑ / ↓:';
+            container.appendChild(hint);
+
+            const list = document.createElement('div');
+            list.className = 'space-y-2.5';
+
+            order.forEach((key, idx) => {
+                const itemObj = q.items.find(i => i.key === key);
+                const el = document.createElement('div');
+                el.draggable = true;
+                el.dataset.index = idx;
+                el.className = 'flex items-center justify-between gap-3 p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-amber-400 cursor-grab active:cursor-grabbing transition select-none';
+
+                // Drag & Drop handlers
+                el.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', idx);
+                    el.classList.add('dragging');
+                });
+                el.addEventListener('dragend', () => el.classList.remove('dragging'));
+                el.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    el.classList.add('drag-over');
+                });
+                el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+                el.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    el.classList.remove('drag-over');
+                    const fromIdx = parseInt(e.dataTransfer.getData('text/plain'), 10);
+                    const toIdx = idx;
+                    if (fromIdx === toIdx) return;
+                    const arr = [...state.answers[q.id]];
+                    const [moved] = arr.splice(fromIdx, 1);
+                    arr.splice(toIdx, 0, moved);
+                    state.answers[q.id] = arr;
+                    state.checked[q.id] = false;
+                    renderQuestion();
+                    renderNavGrid();
+                });
+
+                el.innerHTML = `
+                    <div class="flex items-start gap-3 flex-1">
+                        <span class="w-7 h-7 rounded-lg bg-amber-500 text-white font-bold text-sm flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <div>
+                            <span class="text-xs font-bold text-amber-700 mr-1.5">${itemObj.key}.</span>
+                            <span class="text-sm font-medium text-slate-800">${itemObj.text}</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-1 shrink-0">
+                        <button type="button" onclick="moveSequenceItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-200 disabled:opacity-30 flex items-center justify-center font-bold text-slate-700" title="Вгору">↑</button>
+                        <button type="button" onclick="moveSequenceItem(${idx}, 1)" ${idx === order.length - 1 ? 'disabled' : ''} class="w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-200 disabled:opacity-30 flex items-center justify-center font-bold text-slate-700" title="Вниз">↓</button>
+                    </div>
+                `;
+                list.appendChild(el);
+            });
+
+            container.appendChild(list);
+        }
+
+        function moveSequenceItem(idx, dir) {
+            const q = questions[state.currentIdx];
+            const arr = [...state.answers[q.id]];
+            const newIdx = idx + dir;
+            if (newIdx < 0 || newIdx >= arr.length) return;
+            [arr[idx], arr[newIdx]] = [arr[newIdx], arr[idx]];
+            state.answers[q.id] = arr;
+            state.checked[q.id] = false;
+            renderQuestion();
+            renderNavGrid();
+        }
+
+        function renderMulti(q, container) {
+            const selected = state.answers[q.id] || [];
+            const info = document.createElement('p');
+            info.className = 'text-xs sm:text-sm text-purple-700 font-semibold mb-3';
+            info.textContent = `Оберіть рівно 3 правильні відповіді (обрано: ${selected.length} / 3):`;
+            container.appendChild(info);
+
+            q.options.forEach(opt => {
+                const isSelected = selected.includes(opt.key);
+                const btn = document.createElement('button');
+                btn.onclick = () => {
+                    let arr = [...(state.answers[q.id] || [])];
+                    if (isSelected) {
+                        arr = arr.filter(k => k !== opt.key);
+                    } else if (arr.length < 3) {
+                        arr.push(opt.key);
+                    }
+                    state.answers[q.id] = arr;
+                    state.checked[q.id] = false;
+                    renderQuestion();
+                    renderNavGrid();
+                };
+                btn.className = `w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${
+                    isSelected
+                        ? 'border-purple-600 bg-purple-50 shadow-sm'
+                        : 'border-slate-200 bg-white hover:border-purple-300 hover:bg-slate-50'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 transition ${
+                        isSelected ? 'bg-purple-600 text-white' : 'bg-slate-100 text-slate-700'
+                    }">${opt.key}</span>
+                    <span class="text-sm font-medium text-slate-800 pt-0.5">${opt.text}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        // --- ОЦІНЮВАННЯ ОДНОГО ЗАПИТАННЯ ---
+        function scoreQuestion(q) {
+            const ans = state.answers[q.id];
+            if (q.type === 'single') {
+                return ans === q.correct ? 1 : 0;
+            }
+            if (q.type === 'match') {
+                if (!ans) return 0;
+                let pts = 0;
+                Object.keys(q.correct).forEach(k => {
+                    if (ans[k] === q.correct[k]) pts++;
+                });
+                return pts;
+            }
+            if (q.type === 'sequence') {
+                if (!Array.isArray(ans)) return 0;
+                const firstOk = ans[0] === q.correct[0];
+                const lastOk = ans[3] === q.correct[3];
+                const allOk = ans.every((v, i) => v === q.correct[i]);
+                if (allOk) return 3;
+                if (firstOk && lastOk) return 2;
+                if (firstOk || lastOk) return 1;
+                return 0;
+            }
+            if (q.type === 'multi') {
+                if (!Array.isArray(ans)) return 0;
+                let pts = 0;
+                ans.forEach(k => {
+                    if (q.correct.includes(k)) pts++;
+                });
+                return pts;
+            }
+            return 0;
+        }
+
+        // --- МИТТЄВА ПЕРЕВІРКА (РЕЖИМ ТРЕНАЖЕР) ---
+        function checkCurrentQuestion() {
+            const q = questions[state.currentIdx];
+            state.checked[q.id] = true;
+            showInstantFeedback(q);
+        }
+
+        function showInstantFeedback(q) {
+            const pts = scoreQuestion(q);
+            const box = document.getElementById('instant-feedback');
+            box.classList.remove('hidden');
+
+            let correctText = '';
+            if (q.type === 'single') correctText = q.correct;
+            else if (q.type === 'match') correctText = Object.entries(q.correct).map(([k, v]) => `${k}–${v}`).join(', ');
+            else if (q.type === 'sequence') correctText = q.correct.join(' → ');
+            else if (q.type === 'multi') correctText = q.correct.join(', ');
+
+            if (pts === q.points) {
+                box.className = 'mt-6 p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-sm fade-in';
+                box.innerHTML = `<div class="font-bold mb-1">✅ Правильно! (${pts} / ${q.points} балів)</div><div>${q.explanation}</div>`;
+            } else if (pts > 0) {
+                box.className = 'mt-6 p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-sm fade-in';
+                box.innerHTML = `<div class="font-bold mb-1">⚠️ Частково правильно (${pts} / ${q.points} балів). Правильна відповідь: <u>${correctText}</u></div><div>${q.explanation}</div>`;
+            } else {
+                box.className = 'mt-6 p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 text-sm fade-in';
+                box.innerHTML = `<div class="font-bold mb-1">❌ Неправильно (0 / ${q.points} балів). Правильна відповідь: <u>${correctText}</u></div><div>${q.explanation}</div>`;
+            }
+        }
+
+        function prevQuestion() {
+            if (state.currentIdx > 0) {
+                state.currentIdx--;
+                renderQuestion();
+                renderNavGrid();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIdx < questions.length - 1) {
+                state.currentIdx++;
+                renderQuestion();
+                renderNavGrid();
+            }
+        }
+
+        // --- МОДАЛЬНЕ ВІКНО ЗАВЕРШЕННЯ ---
+        function openFinishModal() {
+            const count = questions.filter(q => isAnswered(q)).length;
+            document.getElementById('finish-modal-text').textContent =
+                `Ви надали відповідь на ${count} із ${questions.length} запитань. Після завершення ви побачите свій результат за шкалою НМТ (100–200) та детальний розбір.`;
+            document.getElementById('finish-modal').classList.remove('hidden');
+        }
+
+        function closeFinishModal() {
+            document.getElementById('finish-modal').classList.add('hidden');
+        }
+
+        // --- ПЕРЕВЕДЕННЯ У 200-БАЛЬНУ ШКАЛУ НМТ (ПРОПОРЦІЙНА ОЦІНКА) ---
+        function convertToNMT200(raw, maxRaw) {
+            if (raw < 6) return 'Не склав';
+            const ratio = raw / maxRaw;
+            const score = Math.round(100 + ratio * 100);
+            return Math.min(200, Math.max(100, score));
+        }
+
+        // --- ЗАВЕРШЕННЯ ТЕСТУ ---
+        function finishTest() {
+            closeFinishModal();
+            clearInterval(state.timerInterval);
+            state.isFinished = true;
+
+            let totalRaw = 0;
+            const maxRaw = questions.reduce((sum, q) => sum + q.points, 0);
+
+            questions.forEach(q => {
+                totalRaw += scoreQuestion(q);
+            });
+
+            const pct = Math.round((totalRaw / maxRaw) * 100);
+            const nmt200 = convertToNMT200(totalRaw, maxRaw);
+
+            document.getElementById('res-raw-score').textContent = `${totalRaw} / ${maxRaw}`;
+            document.getElementById('res-percent').textContent = `${pct}%`;
+            document.getElementById('res-nmt-score').textContent = nmt200;
+            document.getElementById('res-nmt-note').textContent = nmt200 === 'Не склав' ? 'Потрібно мінімум 6 балів' : 'Орієнтовна шкала 100–200';
+            document.getElementById('res-time').textContent = formatTime(state.elapsedSeconds);
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('header-controls').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            renderReview('all');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterReview(mode) {
+            const btnAll = document.getElementById('filter-all');
+            const btnMis = document.getElementById('filter-mistakes');
+            if (mode === 'all') {
+                btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-nmt-900 text-white transition';
+                btnMis.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            } else {
+                btnMis.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition';
+                btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            }
+            renderReview(mode);
+        }
+
+        function renderReview(filterMode) {
+            const container = document.getElementById('review-container');
+            container.innerHTML = '';
+
+            let shown = 0;
+            questions.forEach((q, idx) => {
+                const pts = scoreQuestion(q);
+                const isPerfect = pts === q.points;
+                if (filterMode === 'mistakes' && isPerfect) return;
+                shown++;
+
+                let userStr = '';
+                let corrStr = '';
+
+                if (q.type === 'single') {
+                    userStr = state.answers[q.id] || 'Не вказано';
+                    corrStr = q.correct;
+                } else if (q.type === 'match') {
+                    const u = state.answers[q.id] || {};
+                    userStr = ['1', '2', '3', '4'].map(k => `${k}–${u[k] || '?'}`).join(', ');
+                    corrStr = Object.entries(q.correct).map(([k, v]) => `${k}–${v}`).join(', ');
+                } else if (q.type === 'sequence') {
+                    userStr = (state.answers[q.id] || []).join(' → ');
+                    corrStr = q.correct.join(' → ');
+                } else if (q.type === 'multi') {
+                    userStr = (state.answers[q.id] || []).length ? state.answers[q.id].join(', ') : 'Не вказано';
+                    corrStr = q.correct.join(', ');
+                }
+
+                const borderClass = isPerfect ? 'border-emerald-200 bg-emerald-50/40' : pts > 0 ? 'border-amber-200 bg-amber-50/40' : 'border-rose-200 bg-rose-50/40';
+                const badgeClass = isPerfect ? 'bg-emerald-600 text-white' : pts > 0 ? 'bg-amber-500 text-white' : 'bg-rose-600 text-white';
+
+                const card = document.createElement('div');
+                card.className = `p-4 sm:p-5 rounded-xl border ${borderClass} space-y-2`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-slate-900 text-sm">Завдання № ${idx + 1}</span>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${badgeClass}">${pts} / ${q.points} балів</span>
+                    </div>
+                    <p class="text-sm font-medium text-slate-800">${q.text}</p>
+                    <div class="flex flex-wrap gap-x-6 gap-y-1 text-xs sm:text-sm pt-1">
+                        <div><span class="text-slate-500">Ваша відповідь:</span> <strong class="${isPerfect ? 'text-emerald-700' : 'text-rose-700'}">${userStr}</strong></div>
+                        <div><span class="text-slate-500">Правильна відповідь:</span> <strong class="text-emerald-700">${corrStr}</strong></div>
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-700 bg-white/80 p-3 rounded-lg border border-slate-200/70 mt-2">
+                        <strong>Пояснення:</strong> ${q.explanation}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (shown === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-emerald-700 font-bold">Чудово! У вас немає жодної помилки! 🎉</div>`;
+            }
+        }
+
+        function resetAndRestart() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
